@@ -101,7 +101,6 @@ button { font: inherit; }
   height: 100%;
   object-fit: cover;
   animation: fadeIn 1s ease-out 0.3s forwards;
-  opacity: 0;
 }
 
 .code-icon {
