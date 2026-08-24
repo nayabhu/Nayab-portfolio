@@ -135,7 +135,7 @@ function App() {
               <a className="button secondary" href="#contact">
                 Get In Touch <Mail size={18} />
               </a>
-              <a className="button secondary" href="/nayab shehzadi.pdf" download>
+              <a className="button secondary" href="/nayab-shehzadi-cv.pdf" download>
                 Download CV
               </a>
             </div>
@@ -151,7 +151,7 @@ function App() {
 
           <div className="hero-image-container">
             <div className="profile-circle">
-              <img src="/profile.png.png" alt="Nayab Shehzadi" className="profile-image" />
+              <img src="/profile.png" alt="Nayab Shehzadi" className="profile-image" />
               <div className="code-icon top-right">
                 <Code2 size={32} />
                 <span>TURNING IDEAS</span>
