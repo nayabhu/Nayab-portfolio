@@ -33,6 +33,11 @@ const achievements = [
   { title: "Full-Stack Proficiency", desc: "Experienced in building complete web applications from frontend to backend and database" }
 ];
 
+const languages = [
+  { language: "English", proficiency: "Professional" },
+  { language: "Urdu", proficiency: "Native" }
+];
+
 const project = {
   title: "AI-Based University Timetable Generation System",
   period: "2025 — 2026",
@@ -113,22 +118,25 @@ function App() {
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="status-dot" />
-              Open to opportunities
+              Welcome to my portfolio
             </div>
-            <p className="kicker">BS Computer Science • Full Stack Developer</p>
+            <p className="kicker">Full Stack Developer</p>
             <h1>
-              I craft <span>scalable</span> web applications.
+              Nayab Shehzadi
             </h1>
             <p className="hero-text">
-              I'm Nayab Shehzadi, a Computer Science graduate specializing in full-stack web development. 
-              I build modern, responsive applications using React.js, Node.js, Express.js, and MySQL, with a focus on clean code and user-centered design.
+              I craft scalable and elegant web applications using modern technologies. 
+              Specializing in React.js, Node.js, and MySQL to turn ideas into innovative solutions.
             </p>
             <div className="hero-actions">
               <a className="button primary" href="#projects">
-                View My Work <ArrowUpRight size={18} />
+                Explore My Work <ArrowUpRight size={18} />
               </a>
               <a className="button secondary" href="#contact">
                 Get In Touch <Mail size={18} />
+              </a>
+              <a className="button secondary" href="/nayab shehzadi.pdf" download>
+                Download CV
               </a>
             </div>
             <div className="socials">
@@ -141,24 +149,17 @@ function App() {
             </div>
           </div>
 
-          <div className="hero-card">
-            <div className="terminal-top">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="terminal-body">
-              <p><span className="muted">const</span> developer = {"{"}</p>
-              <p>&nbsp;&nbsp;name: <span className="string">"Nayab Shehzadi"</span>,</p>
-              <p>&nbsp;&nbsp;role: <span className="string">"Full Stack Developer"</span>,</p>
-              <p>&nbsp;&nbsp;expertise: [</p>
-              <p>&nbsp;&nbsp;&nbsp;&nbsp;<span className="string">"React"</span>, <span className="string">"Node.js"</span>,</p>
-              <p>&nbsp;&nbsp;&nbsp;&nbsp;<span className="string">"Express"</span>, <span className="string">"MySQL"</span></p>
-              <p>&nbsp;&nbsp;],</p>
-              <p>&nbsp;&nbsp;education: <span className="string">"BS Computer Science"</span>,</p>
-              <p>&nbsp;&nbsp;cgpa: <span className="number">3.05</span>/4.00</p>
-              <p>{"}"}</p>
-              <p className="cursor">_</p>
+          <div className="hero-image-container">
+            <div className="profile-circle">
+              <img src="/profile.png.png" alt="Nayab Shehzadi" className="profile-image" />
+              <div className="code-icon top-right">
+                <Code2 size={32} />
+                <span>TURNING IDEAS</span>
+                <span>INTO SOLUTIONS</span>
+              </div>
+              <div className="code-icon bottom-left">
+                <Code2 size={32} />
+              </div>
             </div>
           </div>
         </section>
@@ -298,9 +299,41 @@ function App() {
           </article>
         </section>
 
+        <section className="section reveal">
+          <div className="section-heading">
+            <span>04</span>
+            <div>
+              <p className="section-label">Languages</p>
+              <h2>Languages I speak.</h2>
+            </div>
+          </div>
+          <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px'}}>
+            {languages.map((lang, idx) => (
+              <div key={idx} className="language-card" style={{
+                border: '1px solid var(--line)',
+                background: 'var(--panel)',
+                borderRadius: '16px',
+                padding: '28px',
+                transition: 'all .3s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(99,230,190,.3)';
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(99,230,190,.03), rgba(110,168,254,.02))';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'var(--line)';
+                e.currentTarget.style.background = 'var(--panel)';
+              }}>
+                <h3 style={{marginTop: '12px', marginBottom: '12px', fontSize: '20px', color: 'var(--text)', fontFamily: '"Space Grotesk", sans-serif'}}>{lang.language}</h3>
+                <p style={{color: 'var(--accent)', fontSize: '14px', margin: 0, fontWeight: '600'}}>{lang.proficiency}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="contact" className="section contact-section reveal">
           <div className="contact-card">
-            <p className="section-label">04 • Get In Touch</p>
+            <p className="section-label">05 • Get In Touch</p>
             <h2>Let's build something extraordinary together.</h2>
             <p>
               I'm always excited to discuss new projects, opportunities, and ideas. Whether you're looking to build a new web application, 
