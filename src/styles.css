@@ -504,7 +504,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ============================= Featured project ============================= */
 
-.featured-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 20px; }
+.featured-grid { display: grid; gap: 20px; }
 
 .featured-card {
   display: grid;
@@ -537,7 +537,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-weight: 600;
 }
 .featured-body .chips { margin: 14px 0 12px; }
-.featured-body > p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.featured-body > p { max-width: 72ch; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .featured-links { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
 
 .add-card {
@@ -564,7 +564,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .lab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
   gap: 14px;
 }
 .lab-card {

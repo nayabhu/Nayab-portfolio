@@ -31,7 +31,6 @@ import {
   Moon,
   Network,
   Palette,
-  Plus,
   Rocket,
   Server,
   Shield,
@@ -137,6 +136,22 @@ const LAB_PROJECTS = [
   { icon: Layers, title: "UI Component Kit", tech: "JavaScript", tone: "yellow" },
   { icon: Monitor, title: "Portfolio Website", tech: "HTML - CSS - JS", tone: "violet" },
   { icon: Folder, title: "E-Commerce Storefront", tech: "JS - LocalStorage", tone: "green" }
+];
+
+const CERTIFICATES = [
+  {
+    title: "Final Year\nProject Completion",
+    lines: ["AI Based University Timetable System", "University of Central Punjab", "2026"]
+  },
+  {
+    title: "Certificate of\nParticipation",
+    lines: [
+      "Project Expo 2026",
+      "Department of Computer Sciences",
+      "University of Central Punjab",
+      "2026"
+    ]
+  }
 ];
 
 const FYP_ROWS = [
@@ -318,153 +333,6 @@ function SectionTitle({ icon: Icon, children, action }) {
   );
 }
 
-function AddCard({ label, className = "", onClick }) {
-  return (
-    <button type="button" className={`add-card ${className}`} onClick={onClick}>
-      <Plus size={34} strokeWidth={1.6} />
-      <span>{label}</span>
-    </button>
-  );
-}
-
-function RemoveButton({ onClick, label }) {
-  return (
-    <button type="button" className="remove-btn" onClick={onClick} aria-label={label}>
-      <X size={14} />
-    </button>
-  );
-}
-
-/* ---------- Items you add yourself (saved in this browser) ---------- */
-
-const PROJECT_FIELDS = [
-  { name: "title", label: "Project title", required: true, placeholder: "Recipe Finder App" },
-  { name: "tech", label: "Tech used (separate with commas)", placeholder: "React.js, Node.js, MySQL" },
-  { name: "description", label: "Short description", type: "textarea", placeholder: "What does it do?" },
-  { name: "demo", label: "Live demo link (optional)", type: "url", placeholder: "https://..." },
-  { name: "repo", label: "GitHub link (optional)", type: "url", placeholder: "https://github.com/..." }
-];
-
-const LAB_FIELDS = [
-  { name: "title", label: "Project title", required: true, placeholder: "Image Slider" },
-  { name: "tech", label: "Tech used", placeholder: "HTML - CSS - JS" },
-  { name: "repo", label: "GitHub link (optional)", type: "url", placeholder: "https://github.com/..." }
-];
-
-const CERT_FIELDS = [
-  { name: "title", label: "Certificate title", required: true, placeholder: "React Developer Course" },
-  { name: "issuer", label: "Issued by", placeholder: "Coursera" },
-  { name: "detail", label: "Description (optional)", placeholder: "60 hours, hands-on projects" },
-  { name: "year", label: "Year", placeholder: "2026" },
-  { name: "link", label: "Certificate link (optional)", type: "url", placeholder: "https://..." }
-];
-
-// Items are kept in localStorage, so they survive a refresh on this browser.
-function useStoredList(key) {
-  const [items, setItems] = React.useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  });
-
-  React.useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(items));
-    } catch {
-      /* storage unavailable (private mode) — the list still works for this session */
-    }
-  }, [key, items]);
-
-  const add = (item) => setItems((list) => [...list, item]);
-  const remove = (index) => setItems((list) => list.filter((_, i) => i !== index));
-  return [items, add, remove];
-}
-
-function AddDialog({ heading, fields, onClose, onSave }) {
-  const [values, setValues] = React.useState({});
-  const firstField = React.useRef(null);
-
-  React.useEffect(() => {
-    firstField.current?.focus();
-    const onKey = (e) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  const submit = (e) => {
-    e.preventDefault();
-    const cleaned = {};
-    fields.forEach(({ name }) => {
-      cleaned[name] = (values[name] || "").trim();
-    });
-    onSave(cleaned);
-    onClose();
-  };
-
-  return (
-    <div className="modal-backdrop" onMouseDown={onClose}>
-      <form
-        className="modal"
-        onMouseDown={(e) => e.stopPropagation()}
-        onSubmit={submit}
-        role="dialog"
-        aria-modal="true"
-        aria-label={heading}
-      >
-        <div className="modal-head">
-          <h3>{heading}</h3>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
-            <X size={17} />
-          </button>
-        </div>
-
-        {fields.map((field, i) => (
-          <label key={field.name} className="modal-field">
-            <span>{field.label}</span>
-            {field.type === "textarea" ? (
-              <textarea
-                ref={i === 0 ? firstField : null}
-                rows={3}
-                required={field.required}
-                placeholder={field.placeholder}
-                value={values[field.name] || ""}
-                onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-              />
-            ) : (
-              <input
-                ref={i === 0 ? firstField : null}
-                type={field.type === "url" ? "url" : "text"}
-                required={field.required}
-                placeholder={field.placeholder}
-                value={values[field.name] || ""}
-                onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-              />
-            )}
-          </label>
-        ))}
-
-        <div className="modal-actions">
-          <button type="button" className="btn btn-ghost" onClick={onClose}>
-            Cancel
-          </button>
-          <button type="submit" className="btn btn-primary">
-            Save
-          </button>
-        </div>
-      </form>
-    </div>
-  );
-}
-
-const toChips = (value) =>
-  (value || "")
-    .split(",")
-    .map((part) => part.trim())
-    .filter(Boolean);
-
 /* ---------- App ---------- */
 
 function App() {
@@ -472,11 +340,6 @@ function App() {
   const [theme, setTheme] = React.useState(() => localStorage.getItem("theme") || "dark");
   const [active, setActive] = React.useState("home");
   const [showTop, setShowTop] = React.useState(false);
-  const [dialog, setDialog] = React.useState(null);
-
-  const [myProjects, addProject, removeProject] = useStoredList("my-projects");
-  const [myLabProjects, addLabProject, removeLabProject] = useStoredList("my-lab-projects");
-  const [myCerts, addCert, removeCert] = useStoredList("my-certificates");
 
   React.useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -724,46 +587,6 @@ function App() {
                 </div>
               </div>
             </article>
-
-            {myProjects.map((item, i) => (
-              <article className="featured-card" key={`${item.title}-${i}`}>
-                <RemoveButton onClick={() => removeProject(i)} label={`Remove ${item.title}`} />
-                <div className="featured-thumb">
-                  <DashboardThumb />
-                </div>
-                <div className="featured-body">
-                  <div className="featured-head">
-                    <h3>{item.title}</h3>
-                    <span className="featured-number">{String(i + 2).padStart(2, "0")}</span>
-                  </div>
-                  {toChips(item.tech).length > 0 && (
-                    <div className="chips">
-                      {toChips(item.tech).map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
-                  )}
-                  {item.description && <p>{item.description}</p>}
-                  <div className="featured-links">
-                    {item.demo && (
-                      <a href={item.demo} target="_blank" rel="noreferrer" className="link-accent">
-                        Live Demo <ArrowUpRight size={15} />
-                      </a>
-                    )}
-                    {item.repo && (
-                      <a href={item.repo} target="_blank" rel="noreferrer" className="link-muted">
-                        GitHub <Github size={15} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-
-            <AddCard
-              label="Add New Project"
-              onClick={() => setDialog({ heading: "Add a project", fields: PROJECT_FIELDS, save: addProject })}
-            />
           </div>
         </section>
 
@@ -789,35 +612,6 @@ function App() {
                 <span className="lab-tech">{tech}</span>
               </article>
             ))}
-            {myLabProjects.map((item, i) => {
-              const Wrapper = item.repo ? "a" : "article";
-              return (
-                <Wrapper
-                  className="lab-card"
-                  key={`${item.title}-${i}`}
-                  {...(item.repo ? { href: item.repo, target: "_blank", rel: "noreferrer" } : {})}
-                >
-                  <RemoveButton
-                    onClick={(e) => {
-                      e.preventDefault();
-                      removeLabProject(i);
-                    }}
-                    label={`Remove ${item.title}`}
-                  />
-                  <span className="lab-icon tone-violet">
-                    <Folder size={22} />
-                  </span>
-                  <h3>{item.title}</h3>
-                  {item.tech && <span className="lab-tech">{item.tech}</span>}
-                </Wrapper>
-              );
-            })}
-
-            <AddCard
-              label="Add New Project"
-              className="small"
-              onClick={() => setDialog({ heading: "Add a lab project", fields: LAB_FIELDS, save: addLabProject })}
-            />
           </div>
         </section>
 
@@ -867,48 +661,26 @@ function App() {
         <section id="certificate" className="band reveal">
           <SectionTitle icon={BadgeCheck}>Certificate</SectionTitle>
           <div className="cert-grid">
-            <article className="cert-card">
-              <span className="cert-badge">
-                <Award size={34} />
-              </span>
-              <div>
-                <h3>
-                  Final Year
-                  <br />
-                  Project Completion
-                </h3>
-                <p>AI Based University Timetable System</p>
-                <p>University of Central Punjab</p>
-                <p>2026</p>
-                <a className="link-accent" href="#certificate">
-                  View Certificate <ArrowRight size={14} />
-                </a>
-              </div>
-            </article>
-            {myCerts.map((item, i) => (
-              <article className="cert-card" key={`${item.title}-${i}`}>
-                <RemoveButton onClick={() => removeCert(i)} label={`Remove ${item.title}`} />
+            {CERTIFICATES.map((cert) => (
+              <article className="cert-card" key={cert.title}>
                 <span className="cert-badge">
                   <Award size={34} />
                 </span>
                 <div>
-                  <h3>{item.title}</h3>
-                  {item.detail && <p>{item.detail}</p>}
-                  {item.issuer && <p>{item.issuer}</p>}
-                  {item.year && <p>{item.year}</p>}
-                  {item.link && (
-                    <a className="link-accent" href={item.link} target="_blank" rel="noreferrer">
-                      View Certificate <ArrowRight size={14} />
-                    </a>
-                  )}
+                  <h3>
+                    {cert.title.split("\n").map((line, i) => (
+                      <React.Fragment key={line}>
+                        {i > 0 && <br />}
+                        {line}
+                      </React.Fragment>
+                    ))}
+                  </h3>
+                  {cert.lines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
                 </div>
               </article>
             ))}
-
-            <AddCard
-              label="Add New Certificate"
-              onClick={() => setDialog({ heading: "Add a certificate", fields: CERT_FIELDS, save: addCert })}
-            />
           </div>
         </section>
 
@@ -969,15 +741,6 @@ function App() {
       <a href="#home" className={showTop ? "to-top show" : "to-top"} aria-label="Back to top">
         <ArrowUp size={19} />
       </a>
-
-      {dialog && (
-        <AddDialog
-          heading={dialog.heading}
-          fields={dialog.fields}
-          onSave={dialog.save}
-          onClose={() => setDialog(null)}
-        />
-      )}
     </div>
   );
 }
