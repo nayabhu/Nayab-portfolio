@@ -151,6 +151,16 @@ const CERTIFICATES = [
       "University of Central Punjab",
       "2026"
     ]
+  },
+  {
+    title: "Certificate of\nInternship",
+    lines: [
+      "Frontend Web Development",
+      "NeuroFive Solutions",
+      "Virtual Internship, July 2026 Cohort",
+      "Certificate ID: 26070830"
+    ],
+    link: { label: "Verify Certificate", href: "https://neurofivesolutions.com/verify" }
   }
 ];
 
@@ -678,6 +688,11 @@ function App() {
                   {cert.lines.map((line) => (
                     <p key={line}>{line}</p>
                   ))}
+                  {cert.link && (
+                    <a className="link-accent" href={cert.link.href} target="_blank" rel="noreferrer">
+                      {cert.link.label} <ArrowRight size={14} />
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
